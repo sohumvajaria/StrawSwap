@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StrawSwap — Smoke into Fuel</title>
+<meta name="description" content="StrawSwap connects smallholder farmers in Punjab and Haryana to cellulosic biofuel buyers, replacing open burning with farmer income.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f1e8;
+  --bg-dark: #1a1814;
+  --text: #1a1814;
+  --text-muted: #6b6359;
+  --fire: #d4530a;
+  --ember: #8b2c1f;
+  --field: #4a6b3a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  font-size: 18px;
+  overflow-x: hidden;
+}
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  padding: 1.5rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  z-index: 100;
+  background: rgba(245, 241, 232, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(26, 24, 20, 0.08);
+}
+nav .logo { font-family: 'Fraunces', serif; font-weight: 900; font-size: 1.25rem; letter-spacing: -0.02em; }
+nav .logo span { color: var(--fire); }
+nav .links { display: flex; gap: 2rem; font-size: 0.9rem; font-weight: 500; }
+nav .links a { color: var(--text); text-decoration: none; opacity: 0.7; transition: opacity 0.2s; }
+nav .links a:hover { opacity: 1; }
+@media (max-width: 700px) { nav .links { display: none; } }
+
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8rem 2rem 4rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.label-tag {
+  font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--fire); margin-bottom: 1rem;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif; font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1.05; letter-spacing: -0.03em;
+  max-width: 900px;
+}
+.hero h1 .line { display: block; opacity: 0; animation: slideUp 0.8s ease forwards; }
+.hero h1 .line:nth-child(1) { animation-delay: 0.2s; }
+.hero h1 .line:nth-child(2) { animation-delay: 0.6s; }
+.hero h1 .line:nth-child(3) { animation-delay: 1.0s; }
+.hero h1 .line:nth-child(4) { animation-delay: 1.4s; }
+.hero h1 .fire-word { color: var(--fire); font-style: italic; }
+.hero .subtitle {
+  font-size: 1.15rem; color: var(--text-muted);
+  max-width: 600px; margin-top: 2.5rem;
+  opacity: 0; animation: fadeIn 0.8s ease 2s forwards;
+}
+.cta-row {
+  display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+  opacity: 0; animation: fadeIn 0.8s ease 2.3s forwards;
+}
+.btn {
+  display: inline-block; padding: 0.9rem 1.6rem;
+  font-size: 0.95rem; font-weight: 600;
+  text-decoration: none; border-radius: 4px;
+  transition: all 0.2s; cursor: pointer;
+  border: none; font-family: inherit;
+}
+.btn-primary { background: var(--text); color: var(--bg); }
+.btn-primary:hover { background: var(--fire); }
+.btn-secondary { background: transparent; color: var(--text); border: 1.5px solid var(--text); }
+.btn-secondary:hover { background: var(--text); color: var(--bg); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { to { opacity: 1; } }
+
+section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+.section-title {
+  font-family: 'Fraunces', serif; font-weight: 800;
+  font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em;
+  max-width: 800px; margin-bottom: 2rem;
+}
+.section-lead {
+  font-size: 1.2rem; color: var(--text-muted);
+  max-width: 700px; margin-bottom: 4rem; line-height: 1.6;
+}
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem; margin-top: 3rem;
+}
+.stat { padding: 2rem 0; border-top: 2px solid var(--text); }
+.stat .number {
+  font-family: 'Fraunces', serif; font-weight: 900;
+  font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -0.04em;
+}
+.stat .number.fire-color { color: var(--fire); }
+.stat .unit { font-size: 1.5rem; font-weight: 600; color: var(--text-muted); margin-left: 0.25rem; }
+.stat .label { font-size: 0.95rem; color: var(--text-muted); margin-top: 1rem; max-width: 280px; line-height: 1.4; }
+
+.section-dark { background: var(--bg-dark); color: var(--bg); max-width: none; padding: 6rem 2rem; }
+.section-dark .inner { max-width: 1200px; margin: 0 auto; }
+.section-dark .label-tag { color: var(--fire); }
+.section-dark .section-lead { color: rgba(245, 241, 232, 0.7); }
+.section-dark .stat { border-top-color: rgba(245, 241, 232, 0.3); }
+.section-dark .stat .label { color: rgba(245, 241, 232, 0.6); }
+
+.process {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem; margin-top: 4rem;
+}
+.step { padding-top: 2rem; border-top: 2px solid var(--bg); }
+.step .step-number {
+  font-family: 'Fraunces', serif; font-weight: 900;
+  font-size: 4rem; line-height: 1; color: var(--fire); margin-bottom: 1rem;
+}
+.step .step-title { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.5rem; margin-bottom: 1rem; }
+.step .step-body { color: rgba(245, 241, 232, 0.7); font-size: 0.95rem; line-height: 1.6; }
+
+.compare {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; margin-top: 4rem; align-items: start;
+}
+@media (max-width: 700px) { .compare { grid-template-columns: 1fr; gap: 2rem; } }
+.compare-col h3 {
+  font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.5rem;
+  margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid currentColor;
+}
+.compare-col.bad { color: var(--ember); }
+.compare-col.good { color: var(--field); }
+.compare-col ul { list-style: none; }
+.compare-col li {
+  color: var(--text); padding: 1rem 0; font-size: 1rem;
+  border-bottom: 1px solid rgba(26, 24, 20, 0.1);
+}
+.compare-col li::before { content: "—"; margin-right: 0.75rem; color: currentColor; font-weight: 600; }
+
+.pull-quote {
+  font-family: 'Fraunces', serif; font-weight: 600; font-style: italic;
+  font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.3; letter-spacing: -0.01em;
+  max-width: 900px; margin: 0 auto; padding: 3rem 2rem;
+  border-top: 2px solid var(--text); border-bottom: 2px solid var(--text);
+  text-align: center;
+}
+.pull-quote .accent { color: var(--fire); }
+
+.loop { margin-top: 4rem; display: flex; justify-content: center; }
+.loop svg { width: 100%; max-width: 700px; height: auto; }
+
+.cta { text-align: center; padding: 8rem 2rem; max-width: 900px; margin: 0 auto; }
+.cta h2 {
+  font-family: 'Fraunces', serif; font-weight: 900;
+  font-size: clamp(2rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+.cta p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2.5rem; }
+
+footer {
+  border-top: 1px solid rgba(26, 24, 20, 0.15);
+  padding: 3rem 2rem; max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;
+  font-size: 0.9rem; color: var(--text-muted);
+}
+footer .logo { font-family: 'Fraunces', serif; font-weight: 900; color: var(--text); font-size: 1.1rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+.tag { font-size: 0.8rem; padding: 0.4rem 0.8rem; background: rgba(245, 241, 232, 0.1); border-radius: 99px; color: rgba(245, 241, 232, 0.7); }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Straw<span>Swap</span></div>
+  <div class="links">
+    <a href="#crisis">The Crisis</a>
+    <a href="#solution">The Solution</a>
+    <a href="#impact">Impact</a>
+    <a href="#support">Support</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="label-tag">A nonprofit proposal</div>
+  <h1>
+    <span class="line">There is a fire</span>
+    <span class="line">visible from space.</span>
+    <span class="line">It poisons 600 million people.</span>
+    <span class="line">We pay farmers to <span class="fire-word">put it out</span>.</span>
+  </h1>
+  <p class="subtitle">StrawSwap connects smallholder rice farmers in Punjab and Haryana to cellulosic biofuel buyers, replacing the annual stubble burning crisis with a working market for agricultural waste.</p>
+  <div class="cta-row">
+    <a href="#solution" class="btn btn-primary">How it works</a>
+    <a href="#support" class="btn btn-secondary">Support StrawSwap</a>
+  </div>
+</header>
+
+<section id="crisis">
+  <div class="label-tag">The Crisis</div>
+  <h2 class="section-title">Every October, the air over northern India becomes hazardous to breathe.</h2>
+  <p class="section-lead">Smallholder farmers in Punjab and Haryana burn rice straw to clear fields for wheat planting. The fires are concentrated, predictable, and devastating. Smoke drifts southeast across the Indo-Gangetic plain, the most densely populated region on earth.</p>
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="number fire-color">8-9<span class="unit">M tons</span></div>
+      <div class="label">Rice straw burned every fall across Punjab and Haryana.</div>
+    </div>
+    <div class="stat">
+      <div class="number fire-color">600<span class="unit">M</span></div>
+      <div class="label">People breathing the resulting PM2.5 across the Indo-Gangetic plain.</div>
+    </div>
+    <div class="stat">
+      <div class="number fire-color">400+</div>
+      <div class="label">Delhi AQI during peak burning weeks, well above the hazardous threshold.</div>
+    </div>
+    <div class="stat">
+      <div class="number fire-color">5-9<span class="unit">yrs</span></div>
+      <div class="label">Life expectancy lost by residents of the region due to particulate exposure.</div>
+    </div>
+  </div>
+</section>
+
+<div class="pull-quote">
+  India has banned crop burning since 2015. <span class="accent">Farmers still burn 8 million tons a year</span> because no profitable alternative reaches them.
+</div>
+
+<section>
+  <div class="label-tag">The Gap</div>
+  <h2 class="section-title">Bans without alternatives do not change behavior.</h2>
+  <p class="section-lead">Every existing intervention has failed for the same reason. Smallholder farmers face a 15 to 25 day window between rice harvest and wheat planting. The current options either cost too much or do not exist.</p>
+  <div class="compare">
+    <div class="compare-col bad">
+      <h3>What has not worked</h3>
+      <ul>
+        <li>Government burning bans without enforcement capacity</li>
+        <li>Happy Seeder machines at 150,000 rupees per unit</li>
+        <li>Subsidies reaching only large farms, not the 65% under 5 acres</li>
+        <li>Awareness campaigns telling farmers what they already know</li>
+      </ul>
+    </div>
+    <div class="compare-col good">
+      <h3>What changes the math</h3>
+      <ul>
+        <li>A price for straw above the savings from burning</li>
+        <li>Shared baling and transport at smallholder scale</li>
+        <li>Pre-harvest contracts with biofuel plants in operation today</li>
+        <li>Direct payment to farmer bank accounts within 14 days</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="solution" class="section-dark">
+  <div class="inner">
+    <div class="label-tag">The Swap</div>
+    <h2 class="section-title">Four steps. One supply chain. Zero burning.</h2>
+    <p class="section-lead">StrawSwap sits between smallholder farmers and India's existing cellulosic ethanol and compressed biogas plants. We aggregate the residue smallholders cannot move at their own scale and route it to buyers who already need feedstock.</p>
+    <div class="process">
+      <div class="step">
+        <div class="step-number">01</div>
+        <div class="step-title">Coordinate</div>
+        <div class="step-body">Village coordinators recruit and enroll 30 to 50 farmers each. Local staff, local language, existing community structures through panchayats and gurdwaras.</div>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <div class="step-title">Collect</div>
+        <div class="step-body">StrawSwap finances shared balers, tractors, and trailers across enrolled villages during the 15 to 25 day harvest window. Farmers pay discounted shared rates.</div>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <div class="step-title">Contract</div>
+        <div class="step-body">Pre-harvest agreements with the Indian Oil Corporation cellulosic ethanol plant in Panipat and SATAT-certified compressed biogas plants. Prices and volumes lock in early.</div>
+      </div>
+      <div class="step">
+        <div class="step-number">04</div>
+        <div class="step-title">Compensate</div>
+        <div class="step-body">Direct payment to farmer bank accounts within 14 days of delivery. 1,500 rupees per ton on average. New income that beats the savings from burning.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="label-tag">The Impact</div>
+  <h2 class="section-title">Measurable in tons, in households, in air.</h2>
+  <p class="section-lead">StrawSwap is intentionally narrow. We do not invent technology. We do not build biofuel plants. We close one specific economic gap. The numbers below are grounded in the unit economics of existing aggregation models.</p>
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="number">15K</div>
+      <div class="label">Tons of rice straw diverted from burning in Year 1.</div>
+    </div>
+    <div class="stat">
+      <div class="number">1,500</div>
+      <div class="label">Smallholder farmer households earning new income in Year 1.</div>
+    </div>
+    <div class="stat">
+      <div class="number">$150K</div>
+      <div class="label">Year 1 operating budget across 2 pilot districts.</div>
+    </div>
+    <div class="stat">
+      <div class="number">150K</div>
+      <div class="label">Tons diverted annually by Year 5 across 8 districts.</div>
+    </div>
+    <div class="stat">
+      <div class="number">12K</div>
+      <div class="label">Farmer households participating by Year 5.</div>
+    </div>
+    <div class="stat">
+      <div class="number">60%</div>
+      <div class="label">Of operating costs self-funded through aggregation fees by Year 5.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="label-tag">The System</div>
+  <h2 class="section-title">Agriculture, climate, public health, and politics in one loop.</h2>
+  <p class="section-lead">The crop burning crisis is not a single problem. It is a feedback loop where agricultural policy shapes cropping cycles, cropping cycles shape burning, burning shapes air quality, air quality shapes public health, and public health shapes political pressure for policy. StrawSwap inserts at the residue handling layer and turns the loop in a different direction.</p>
+  <div class="loop">
+    <svg viewBox="0 0 600 410" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#1a1814" />
+        </marker>
+      </defs>
+      <circle cx="300" cy="205" r="60" fill="#d4530a" />
+      <text x="300" y="200" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="18" fill="#f5f1e8">Straw</text>
+      <text x="300" y="222" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="18" fill="#f5f1e8">Swap</text>
+      <g font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1814" text-anchor="middle">
+        <circle cx="300" cy="55" r="42" fill="#f5f1e8" stroke="#1a1814" stroke-width="2"/>
+        <text x="300" y="52">Farmer</text>
+        <text x="300" y="68">income</text>
+        <circle cx="510" cy="145" r="42" fill="#f5f1e8" stroke="#1a1814" stroke-width="2"/>
+        <text x="510" y="142">Biofuel</text>
+        <text x="510" y="158">production</text>
+        <circle cx="510" cy="265" r="42" fill="#f5f1e8" stroke="#1a1814" stroke-width="2"/>
+        <text x="510" y="262">Clean</text>
+        <text x="510" y="278">air</text>
+        <circle cx="300" cy="355" r="42" fill="#f5f1e8" stroke="#1a1814" stroke-width="2"/>
+        <text x="300" y="352">Public</text>
+        <text x="300" y="368">health</text>
+        <circle cx="90" cy="265" r="42" fill="#f5f1e8" stroke="#1a1814" stroke-width="2"/>
+        <text x="90" y="262">Policy</text>
+        <text x="90" y="278">support</text>
+        <circle cx="90" cy="145" r="42" fill="#f5f1e8" stroke="#1a1814" stroke-width="2"/>
+        <text x="90" y="142">Residue</text>
+        <text x="90" y="158">collection</text>
+      </g>
+      <path d="M 340 75 Q 440 90 480 120" fill="none" stroke="#1a1814" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <path d="M 515 188 Q 520 220 515 230" fill="none" stroke="#1a1814" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <path d="M 480 290 Q 440 325 340 335" fill="none" stroke="#1a1814" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <path d="M 260 335 Q 160 325 125 295" fill="none" stroke="#1a1814" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <path d="M 85 223 Q 80 190 85 180" fill="none" stroke="#1a1814" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <path d="M 125 120 Q 160 90 260 75" fill="none" stroke="#1a1814" stroke-width="1.5" marker-end="url(#arrow)"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section-dark">
+  <div class="inner">
+    <div class="label-tag">Who we are</div>
+    <h2 class="section-title">A student-founded nonprofit with a focused thesis.</h2>
+    <p class="section-lead">StrawSwap is a proposed 501(c)(3) and Indian FCRA registered nonprofit. Operations launch in two pilot districts. Administration, board, and fundraising functions run from Durham, North Carolina, drawing on student and alumni networks at NCSSM and Duke University. Field operations are staffed locally by Punjabi and Haryanvi speakers from enrolled communities.</p>
+    <div class="tags">
+      <span class="tag">Punjab</span>
+      <span class="tag">Haryana</span>
+      <span class="tag">Cellulosic biofuel</span>
+      <span class="tag">Compressed biogas</span>
+      <span class="tag">Smallholder agriculture</span>
+      <span class="tag">Air quality</span>
+      <span class="tag">Public health</span>
+      <span class="tag">Climate</span>
+    </div>
+  </div>
+</section>
+
+<section id="support" class="cta">
+  <h2>The technology exists. The buyers exist. The farmers exist. We connect them.</h2>
+  <p>Help us launch StrawSwap. Pilot funding gets two districts operational by the next October harvest. Every dollar offsets roughly seven kilograms of rice straw burning.</p>
+  <div class="cta-row" style="justify-content: center;">
+    <a href="mailto:hello@strawswap.org" class="btn btn-primary">Contact the team</a>
+    <a href="#crisis" class="btn btn-secondary">Read the proposal</a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="logo">StrawSwap</div>
+    <div style="margin-top: 0.5rem;">A proposed nonprofit for crop residue aggregation in northern India.</div>
+  </div>
+  <div>
+    <div>NCSSM Durham · Intro to NGOs · 2026</div>
+    <div style="margin-top: 0.5rem;">Designed and built by Sohum Vajaria.</div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('section, .pull-quote').forEach(el => {
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
